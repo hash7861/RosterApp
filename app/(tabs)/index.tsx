@@ -1,98 +1,132 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import React from "react";
+import { Image, Pressable, StyleSheet, View } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { ThemedText } from "@/components/themed-text";
+import { useRouter } from "expo-router";
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const router = useRouter();
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
+  return (
+    <LinearGradient
+      colors={["#5B2CFF", "#4E8CFF"]} // purple → blue gradient
+      style={styles.background}
+    >
+      <View style={styles.container}>
+        {/* 🔹 App Logo */}
+        <Image
+          source={require("@/assets/images/Logo.png")}
+          style={styles.logo}
+          resizeMode="contain"
+        />
+
+        {/* 🔹 Title */}
+        <View style={styles.titleContainer}>
+          <ThemedText type="title" style={styles.title}>
+            Welcome to{" "}
+            <ThemedText type="title" style={styles.highlight}>
+              RosterVision
+            </ThemedText>{" "}
+            👋
+          </ThemedText>
+        </View>
+
+        {/* 🔹 Subtitle */}
+        <ThemedText style={styles.subtitle}>
+          Where attendance meets efficiency — a smarter, seamless way to manage
+          your classroom.
         </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
+
+        {/* 🔹 Quote */}
+        <ThemedText style={styles.quote}>
+          “Because every presence deserves to be noticed.”
         </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+
+        {/* 🔹 Button */}
+        <Pressable
+          style={({ pressed }) => [
+            styles.button,
+            pressed && { opacity: 0.8, transform: [{ scale: 0.98 }] },
+          ]}
+          onPress={() => router.push("/(tabs)/classes")}
+        >
+          <LinearGradient
+            colors={["#FF416C", "#FF4B2B"]} // red → orange gradient
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.buttonGradient}
+          >
+            <ThemedText type="defaultSemiBold" style={styles.buttonText}>
+              Get Started →
+            </ThemedText>
+          </LinearGradient>
+        </Pressable>
+      </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
+  background: {
+    flex: 1,
+  },
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 25,
+  },
+  logo: {
+    height: 180,
+    width: 180,
+    marginBottom: 30,
+  },
   titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 10,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  title: {
+    fontWeight: "bold",
+    fontSize: 26,
+    textAlign: "center",
+    color: "#fff",
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  highlight: {
+    color: "#FFD700", // gold accent for emphasis
+  },
+  subtitle: {
+    textAlign: "center",
+    fontSize: 16,
+    color: "#E5E5E5",
+    marginVertical: 10,
+    lineHeight: 22,
+    paddingHorizontal: 15,
+  },
+  quote: {
+    textAlign: "center",
+    fontStyle: "italic",
+    color: "#dcdcdc",
+    marginTop: 15,
+  },
+  button: {
+    marginTop: 35,
+    borderRadius: 10,
+    overflow: "hidden",
+    shadowColor: "#000",
+    shadowOpacity: 0.25,
+    shadowOffset: { width: 0, height: 4 },
+    shadowRadius: 6,
+    elevation: 5,
+  },
+  buttonGradient: {
+    paddingVertical: 14,
+    paddingHorizontal: 36,
+    borderRadius: 10,
+  },
+  buttonText: {
+    color: "#fff",
+    fontSize: 16,
+    textAlign: "center",
   },
 });
